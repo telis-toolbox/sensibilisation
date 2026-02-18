@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alerte de sécurité</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0b0b0b;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    .container {
+        max-width: 400px;
+        padding: 20px;
+    }
+
+    .warning {
+        font-size: 22px;
+        color: red;
+        margin-bottom: 20px;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 20px;
+        background: #333;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 20px 0;
+    }
+
+    .progress {
+        height: 100%;
+        width: 0%;
+        background: red;
+        transition: width 0.3s;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .safe {
+        color: #00ffcc;
+    }
+
+    button {
+        background: #00ffcc;
+        border: none;
+        padding: 10px 20px;
+        margin-top: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="phase1">
+    <div class="warning">⚠️ Analyse de sécurité en cours...</div>
+    <p>Détection d'activités suspectes sur votre appareil</p>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <p id="status">Initialisation...</p>
+</div>
+
+<div class="container hidden" id="phase2">
+    <h2 class="safe">😈 Simulation réussie</h2>
+    <p>Vous venez de scanner un QR code inconnu.</p>
+
+    <p>
+        Dans un vrai cas :
+        <br>• Ce lien pourrait voler vos données
+        <br>• Installer un malware
+        <br>• Vous rediriger vers un faux site bancaire
+    </p>
+
+    <p><strong>Règle :</strong> Ne scannez jamais un QR code sans vérifier sa source.</p>
+
+    <button onclick="location.reload()">Rejouer</button>
+</div>
+
+<script>
+    let progress = 0;
+    const progressBar = document.getElementById("progress");
+    const statusText = document.getElementById("status");
+
+    const messages = [
+        "Connexion au serveur...",
+        "Analyse du système...",
+        "Détection de menaces...",
+        "Extraction des données...",
+        "Envoi des informations..."
+    ];
+
+    let i = 0;
+
+    const interval = setInterval(() => {
+        progress += Math.random() * 15;
+        progressBar.style.width = progress + "%";
+
+        if (i < messages.length && progress > (i + 1) * 20) {
+            statusText.textContent = messages[i];
+            i++;
+        }
+
+        if (progress >= 100) {
+            clearInterval(interval);
+
+            document.getElementById("phase1").classList.add("hidden");
+            document.getElementById("phase2").classList.remove("hidden");
+
+            // vibration mobile (si supporté)
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200]);
+            }
+        }
+    }, 800);
+</script>
+
+</body>
+</html>
